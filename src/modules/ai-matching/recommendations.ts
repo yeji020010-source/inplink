@@ -1,4 +1,5 @@
 import "server-only";
+import { captureFailure } from "../operations/telemetry";
 import { createHash } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
@@ -210,6 +211,7 @@ export async function generateRecommendations(
         /* Persist the deterministic score when the provider is unavailable. */
       }
     }
+    if (fallback && key && model && url) await captureFailure("recommendation");
     await withDbContext(actor, (tx) =>
       tx.execute(sql`insert into ai_recommendations(seeding_assignment_id,fit_score,reason_ko,is_fallback_rule_based,model_name,input_snapshot_hash)
       values(${c.id},${output.fitScore},${output.summaryKo},${fallback},${fallback ? "rules" : model},${hash})

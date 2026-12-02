@@ -305,3 +305,32 @@ test("a seeded brand, creator and operator complete a new campaign through repor
   });
   expect(JSON.stringify(report)).not.toContain("Test address");
 });
+
+test("release endpoints set security headers and protect scheduled aggregation", async ({ request }) => {
+  const health = await request.get("/api/health");
+  expect(health.status()).toBe(503);
+  expect(await health.json()).toMatchObject({ status: "degraded", db: true });
+  expect(health.headers()["cache-control"]).toBe("no-store");
+  expect(health.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(health.headers()["strict-transport-security"]).toContain("max-age=");
+  expect(health.headers()["x-content-type-options"]).toBe("nosniff");
+  expect(health.headers()["x-frame-options"]).toBe("DENY");
+  expect(health.headers()["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+
+  const url = "/api/cron/daily-metrics";
+  expect((await request.get(url)).status()).toBe(401);
+  const headers = { Authorization: "Bearer " + process.env.CRON_SECRET };
+  const { Client } = await import("pg");
+  const db = new Client({ connectionString: process.env.E2E_OWNER_URL });
+  await db.connect();
+  try {
+    await db.query("update daily_metric_snapshots set snapshot_date=(now() at time zone 'Asia/Seoul')::date-1 where id in (select id from daily_metric_snapshots where reach_count=0)");
+    expect((await request.get(url, { headers })).status()).toBe(200);
+    const first = await db.query("select tenant_id, totals from pickly_private.daily_rollups order by tenant_id");
+    expect(first.rows).toHaveLength(2);
+    expect((await request.get(url, { headers })).status()).toBe(200);
+    expect((await db.query("select tenant_id, totals from pickly_private.daily_rollups order by tenant_id")).rows).toEqual(first.rows);
+  } finally {
+    await db.end();
+  }
+});

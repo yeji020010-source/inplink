@@ -1,4 +1,5 @@
 import "server-only";
+import { captureFailure } from "./operations/telemetry";
 import { z } from "zod";
 import { requireRole } from "./auth-access/guards";
 import { AccessError, type SessionUser } from "./auth-access/service";
@@ -21,6 +22,7 @@ export async function endpoint(
     response.headers.set("cache-control", "no-store");
     return response;
   } catch (error) {
+    if (!(error instanceof AccessError || error instanceof z.ZodError || error instanceof SyntaxError)) await captureFailure("request");
     if (error instanceof z.ZodError)
       return Response.json(
         {

@@ -1,4 +1,5 @@
 import "server-only";
+import { captureFailure } from "../operations/telemetry";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { z } from "zod";
@@ -105,6 +106,7 @@ export async function handleAuth(request: Request, action: string) {
     response.cookies.set(sessionName, cookie, options);
     return response;
   } catch (error) {
+    if (!(error instanceof AccessError || error instanceof z.ZodError || error instanceof SyntaxError)) await captureFailure("authentication");
     const status =
       error instanceof AccessError
         ? error.status

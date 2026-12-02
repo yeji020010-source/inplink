@@ -41,7 +41,7 @@ async function main() {
         await client.query(await readFile(join("drizzle", file), "utf8"));
       await seedLocal(client);
       await client.query(
-        `create role pickly_web_test login noinherit password '${password}'; grant pickly_brand,pickly_influencer,pickly_admin,pickly_auth to pickly_web_test`,
+        `create role pickly_web_test login noinherit password '${password}'; grant pickly_brand,pickly_influencer,pickly_admin,pickly_auth,pickly_jobs to pickly_web_test`,
       );
     } finally {
       await client.end();
@@ -53,6 +53,7 @@ async function main() {
         "http://127.0.0.1:" +
         (process.env.E2E_PRODUCTION === "1" ? 3170 : 3000),
       E2E_OWNER_URL: `postgres://postgres:${password}@127.0.0.1:${port}/pickly_test`,
+      CRON_SECRET: randomBytes(48).toString("hex"),
       AUTH_SECRET: randomBytes(48).toString("hex"),
     };
     process.exitCode = await new Promise<number>((resolve, reject) => {
