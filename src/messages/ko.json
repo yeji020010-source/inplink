@@ -1,0 +1,59 @@
+{
+  "common": {
+    "skip": "본문으로 이동",
+    "home": "홈으로",
+    "open": "메뉴 열기",
+    "close": "메뉴 닫기",
+    "menu": "주 메뉴",
+    "retry": "다시 시도",
+    "loading": "화면을 불러오는 중입니다."
+  },
+  "nav": {
+    "home": "홈",
+    "login": "로그인",
+    "invite": "초대 수락",
+    "dashboard": "일일 대시보드",
+    "brandProfile": "브랜드 프로필",
+    "brandCampaigns": "캠페인 목록",
+    "newCampaign": "새 캠페인 의뢰",
+    "brandDetail": "캠페인 상세",
+    "offers": "모집 공고",
+    "offerDetail": "모집 공고 상세",
+    "assignments": "내 시딩 배정",
+    "assignment": "시딩 배정 상세",
+    "profile": "프로필·배송지",
+    "adminCampaigns": "캠페인 관리",
+    "adminDetail": "캠페인 상세",
+    "people": "인플루언서 DB",
+    "person": "인플루언서 상세",
+    "shipping": "배송지 전용 조회"
+  },
+  "shell": {
+    "public": "서비스 안내",
+    "brand": "브랜드",
+    "influencer": "인플루언서",
+    "admin": "운영자",
+    "pending": "화면 준비 중",
+    "detail": "이 화면의 기능을 준비하고 있습니다."
+  },
+  "errors": {
+    "missing": "페이지를 찾을 수 없습니다.",
+    "failed": "화면을 불러오는 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요."
+  },
+  "auth": {
+    "login": "로그인",
+    "invite": "초대 수락",
+    "email": "이메일",
+    "code": "인증 코드",
+    "send": "인증 요청",
+    "verify": "인증 확인",
+    "requestAgain": "다시 요청하기",
+    "accept": "계정 연결 및 시작하기",
+    "acceptHelp": "초대를 수락해 브랜드 계정을 연결하세요.",
+    "sent": "인증 요청을 처리했습니다. 메일로 받은 코드를 입력하세요.",
+    "busy": "확인 중입니다.",
+    "failed": "요청을 완료할 수 없습니다. 입력 내용을 확인하고 다시 시도해 주세요.",
+    "invalid": "유효하지 않거나 만료된 초대 링크입니다. 담당 운영자에게 새 링크를 요청해 주세요.",
+    "logout": "로그아웃"
+  }
+}
