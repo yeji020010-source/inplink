@@ -1,0 +1,4 @@
+{
+  "regions": ["hnd1"],
+  "crons": [{ "path": "/api/cron/daily-metrics", "schedule": "0 0 * * *" }]
+}
